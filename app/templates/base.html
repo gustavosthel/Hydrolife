@@ -1,0 +1,44 @@
+{% autoescape None %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or 'HydroLife' }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script defer src="/static/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <span class="logo">💧</span>
+      <a href="/" class="brand-name">HydroLife</a>
+    </div>
+    <ul class="nav-links">
+      {% if current_user %}
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/history">Histórico</a></li>
+      <li><a href="/alerts">Alertas</a></li>
+      <li><a href="/profile">Perfil</a></li>
+      <li>
+        <form method="post" action="/logout"><button class="btn btn-ghost">Sair</button></form>
+      </li>
+      {% else %}
+      <li><a href="/login" class="btn">Entrar</a></li>
+      <li><a href="/register" class="btn btn-primary">Criar conta</a></li>
+      {% end %}
+    </ul>
+  </nav>
+  <main class="container">
+    {% block content %}{% end %}
+  </main>
+  <footer class="footer">
+    <p>© {{ datetime.datetime.utcnow().year }} HydroLife — Saúde e bem-estar. <a href="#">Políticas</a> • <a href="#">Contato</a></p>
+  </footer>
+</body>
+</html>

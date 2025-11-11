@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Seus dados</h2>
+  <form method="post">
+    <div class="grid-2">
+      <div>
+        <label>Altura (cm)</label>
+        <input type="number" step="0.1" name="height_cm" value="{{ pdata.height_cm if pdata else '' }}" />
+      </div>
+      <div>
+        <label>Peso (kg)</label>
+        <input type="number" step="0.1" name="weight_kg" value="{{ pdata.weight_kg if pdata else '' }}" />
+      </div>
+      <div>
+        <label>Idade</label>
+        <input type="number" name="age" value="{{ pdata.age if pdata else '' }}" />
+      </div>
+      <div>
+        <label>Sexo</label>
+        <select name="sex">
+          <option value="" {% if not pdata or not pdata.sex %}selected{% end %}>Selecione</option>
+          <option value="masculino" {% if pdata and pdata.sex=='masculino' %}selected{% end %}>Masculino</option>
+          <option value="feminino" {% if pdata and pdata.sex=='feminino' %}selected{% end %}>Feminino</option>
+          <option value="outro" {% if pdata and pdata.sex=='outro' %}selected{% end %}>Outro</option>
+        </select>
+      </div>
+      <div>
+        <label>Fumante?</label>
+        <select name="smoker">
+          <option value="false" {% if not pdata or pdata.smoker==False %}selected{% end %}>Não</option>
+          <option value="true" {% if pdata and pdata.smoker==True %}selected{% end %}>Sim</option>
+        </select>
+      </div>
+      <div>
+        <label>Nível de atividade</label>
+        <select name="activity_level">
+          <option value="" {% if not pdata or not pdata.activity_level %}selected{% end %}>Selecione</option>
+          <option value="sedentario" {% if pdata and pdata.activity_level=='sedentario' %}selected{% end %}>Sedentário</option>
+          <option value="leve" {% if pdata and pdata.activity_level=='leve' %}selected{% end %}>Leve</option>
+          <option value="moderado" {% if pdata and pdata.activity_level=='moderado' %}selected{% end %}>Moderado</option>
+          <option value="intenso" {% if pdata and pdata.activity_level=='intenso' %}selected{% end %}>Intenso</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" type="submit">Salvar e recalcular meta</button>
+  </form>
+  <p class="muted">Meta atual: <strong>{{ '{:.2f}'.format(goal.liters) if goal else '2.00' }} L</strong></p>
+</div>
+{% end %}

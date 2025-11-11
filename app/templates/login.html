@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+  <h2>Entrar</h2>
+  {% if error %}<div class="alert">{{ error }}</div>{% end %}
+  <form method="post">
+    <label>E-mail</label>
+    <input type="email" name="email" required />
+    <label>Senha</label>
+    <input type="password" name="password" required />
+    <button class="btn btn-primary" type="submit">Entrar</button>
+  </form>
+</div>
+{% end %}

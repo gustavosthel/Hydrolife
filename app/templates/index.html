@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Mantenha-se hidratado com o <span>HydroLife</span></h1>
+    <p>Calcule sua meta diária, receba lembretes e acompanhe seu progresso com um design simples e motivador.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/register">Começar agora</a>
+      <a class="btn btn-ghost" href="/login">Já tenho conta</a>
+    </div>
+  </div>
+  <lottie-player src="https://assets10.lottiefiles.com/packages/lf20_x62chJ.json" background="transparent" speed="1" style="width: 300px; height: 300px;" loop autoplay></lottie-player>
+</section>
+<section class="cards">
+  <div class="card">
+    <h3>Meta personalizada</h3>
+    <p>Calculada a partir dos seus dados pessoais e nível de atividade.</p>
+  </div>
+  <div class="card">
+    <h3>Lembretes</h3>
+    <p>Escolha horários e receba notificações para beber água.</p>
+  </div>
+  <div class="card">
+    <h3>Histórico e gráficos</h3>
+    <p>Visualize seu consumo diário e mensal.</p>
+  </div>
+</section>
+{% end %}

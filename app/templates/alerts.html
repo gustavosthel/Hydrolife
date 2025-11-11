@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Alertas de hidratação</h2>
+  <form method="post">
+    <div class="grid-2">
+      <div>
+        <label>Horário</label>
+        <input type="time" name="at_time" required />
+      </div>
+      <div>
+        <label>Mensagem (opcional)</label>
+        <input type="text" name="message" placeholder="Hora de beber água! 💧" />
+      </div>
+    </div>
+    <button class="btn btn-primary" type="submit">Adicionar alerta</button>
+  </form>
+
+  <h3>Seus alertas</h3>
+  <ul class="alerts-list">
+    {% for a in alerts %}
+    <li>
+      <form class="inline" method="post" action="/alerts/{{ a.id }}/toggle">
+        <button class="btn btn-ghost" title="Ativar/Desativar" type="submit">{% if a.enabled %}Desativar{% else %}Ativar{% end %}</button>
+      </form>
+      <strong>{{ a.at_time }}</strong> — {{ a.message }}
+      <form class="inline" method="post" action="/alerts/{{ a.id }}/delete" onsubmit="return confirm('Remover alerta?');">
+        <button class="btn btn-danger" type="submit">Excluir</button>
+      </form>
+    </li>
+    {% end %}
+    {% if not alerts %}<li>Nenhum alerta cadastrado.</li>{% end %}
+  </ul>
+
+  <p class="muted">Ative as notificações do navegador para receber lembretes quando o site estiver aberto.</p>
+</div>
+<script defer src="/static/js/alerts.js"></script>
+{% end %}

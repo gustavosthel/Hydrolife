@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Histórico</h2>
+  <canvas id="dailyChart" height="120"></canvas>
+  <canvas id="monthlyChart" height="120" style="margin-top: 16px"></canvas>
+</div>
+<script defer src="/static/js/history.js"></script>
+{% end %}

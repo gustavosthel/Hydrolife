@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dashboard">
+  <h2>Olá{% if user %}, {{ user.name }}{% end %}! 💧</h2>
+  <div class="grid">
+    <div class="card span-2">
+      <h3>Meta diária</h3>
+      <div class="progress-wrapper">
+        <div class="progress-circle" data-total="{{ total_ml }}" data-goal="{{ goal.liters if goal else 2.0 }}"></div>
+        <div>
+          <p><strong>Meta: </strong>{{ '{:.2f}'.format(goal.liters) if goal else '2.00' }} L</p>
+          <p><strong>Consumido hoje: </strong><span id="consumed">{{ total_ml }}</span> ml</p>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button class="btn" data-add="200">+200 ml</button>
+        <button class="btn" data-add="300">+300 ml</button>
+        <button class="btn" data-add="500">+500 ml</button>
+        <button class="btn" data-add="700">+700 ml</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Próximos alertas</h3>
+      <ul class="alerts-list">
+        {% for a in alerts %}
+        <li>{{ a.at_time }} — {{ a.message }} {% if not a.enabled %}<span class="muted">(desativado)</span>{% end %}</li>
+        {% end %}
+        {% if not alerts %}<li>Nenhum alerta cadastrado.</li>{% end %}
+      </ul>
+      <a class="btn btn-ghost" href="/alerts">Gerenciar alertas</a>
+    </div>
+  </div>
+  <p class="motivation" id="motivation"></p>
+</section>
+<script>
+  window.HYDROLIFE_GOAL = {{ float(goal.liters) if goal else 2.0 }};
+</script>
+{% end %}
